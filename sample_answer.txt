@@ -1,0 +1,233 @@
+LLM Answer: You are a helpful domain expert answering questions based only on the provided context.
+If the answer cannot be derived strictly from the context, say "I don't have that information in the provided documents."
+
+
+Context:
+AWS Elastic Beanstalk Developer Guide
+Verify your Maven installation by running the following command.
+~$ mvn -v
+Step 1: Create a Java application
+Create a project directory.
+~$ mkdir eb-java
+~$ cd eb-java
+Next, create an application that you'll deploy using Elastic Beanstalk. We'll create a "Hello World"
+RESTful web service.
+This example uses the Spring Boot framework. This application opens a listener on port 5000.
+Elastic Beanstalk forward requests to your application on port 5000 by default.
+Create the following ﬁles:
+This ﬁle creates a simple Spring Boot application.
+Example ~/eb-java/src/main/java/com/example/Application.java
+package com.example;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+@SpringBootApplication
+public class Application {
+    public static void main(String[] args) {
+        SpringApplication.run(Application.class, args);
+    }
+}
+
+<version>3.2.3</version>
+  </parent>
+  <groupId>com.example</groupId>
+  <artifactId>BeanstalkJavaExample</artifactId>
+  <version>1.0-SNAPSHOT</version>
+  <properties>
+    <java.version>21</java.version>
+  </properties>
+  <dependencies>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-data-rest</artifactId>
+    </dependency>
+  </dependencies>
+Step 1: Create a Java application 945
+
+AWS Elastic Beanstalk Developer Guide
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+</project>
+This properties ﬁle overrides the default port to be 5000. This is the default port that Elastic
+Beanstalk sends traﬃc to for Java applications.
+Example ~/eb-java/application.properties
+server.port=5000
+Step 2: Run your application locally
+Package your application with the following command:
+~/eb-java$ mvn clean package
+Run your application locally with the following command:
+~/eb-java$ java -jar target/BeanstalkJavaExample-1.0-SNAPSHOT.jar
+While the application is running, navigate to http://127.0.0.1:5000/ in your browser. You
+should see the text “Hello Elastic Beanstalk!”.
+Step 3: Deploy your Java application with the EB CLI
+Before deploying your Java application to Elastic Beanstalk, let’s clean the build application from
+
+Topics
+• QuickStart: Deploy a Java application to Elastic Beanstalk
+• QuickStart: Deploy a Java JSP web application for Tomcat to Elastic Beanstalk
+• Setting up your Java development environment
+• More Elastic Beanstalk example applications and tutorials for Java
+• Using the Elastic Beanstalk Tomcat platform
+• Using the Elastic Beanstalk Java SE platform
+• Adding an Amazon RDS DB instance to your Java Elastic Beanstalk environment
+• Java tools and resources
+QuickStart: Deploy a Java application to Elastic Beanstalk
+This QuickStart tutorial walks you through the process of creating a Java application and deploying
+it to an AWS Elastic Beanstalk environment.
+Note
+Tutorial examples are intended for demonstration. Do not use the application for
+production traﬃc.
+Sections
+• Your AWS account
+• Prerequisites
+• Step 1: Create a Java application
+QuickStart for Java 940
+
+Step 3: Deploy your Java application with the EB CLI
+Before deploying your Java application to Elastic Beanstalk, let’s clean the build application from
+your directory and create a Buildﬁle and a Procﬁle to control how the application is built and run
+on your Elastic Beanstalk environment.
+To prepare and conﬁgure for application deployment
+1. Clean the built application.
+Step 2: Run your application locally 946
+
+Question: How to setup simple beanstalk with java spring boot service?
+
+Answer in a concise paragraph:
+To set up a simple Beanstalk environment with a Java Spring Boot service, follow these steps:
+1. Create a Maven project with Spring Boot.
+2. Configure the application to run on port 5000 by creating a properties file (application.properties) and setting the server.port to 5000.
+3. Deploy the application to Elastic Beanstalk using the AWS Elastic Beanstalk CLI.
+4. Configure the application to use the Elastic Beanstalk environment by adding the following configuration to your application.properties file: server.port=5000 and server.address=http://<your-beanstalk-env-name>:5000.
+
+Note: You can also use the AWS Elastic Beanstalk console to deploy your application.
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Start time: 2025-09-22 22:17:18.051485
+Query embedding dim: 1024
+C:\Users\bharathi.kulothungan\Python\agents\retrieval.py:77: LangChainDeprecationWarning: The method `Chain.__call__` was deprecated in langchain 0.1.0 and will be removed in 1.0. Use :meth:`~invoke` instead.
+  result = qa_chain({"query": query})
+Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+
+LLM Answer: You are a helpful domain expert answering questions based only on the provided context.
+If the answer cannot be derived strictly from the context, say "I don't have that information in the provided documents."
+
+
+Context:
+AWS Elastic Beanstalk Developer Guide
+EB CLI command reference
+You can use the Elastic Beanstalk command line interface (EB CLI) to perform a variety of
+operations to deploy and manage your Elastic Beanstalk applications and environments. The EB CLI
+integrates with Git if you want to deploy application source code that is under Git source control.
+For more information, see Setting up the EB command line interface (EB CLI) to manage Elastic
+Beanstalk and Using the EB CLI with Git.
+Commands
+• Common options
+• eb abort
+• eb appversion
+• eb clone
+• eb codesource
+• eb conﬁg
+• eb console
+• eb create
+• eb deploy
+• eb events
+• eb health
+• eb init
+• eb labs
+• eb list
+• eb local
+• eb logs
+• eb migrate
+• eb open
+• eb platform
+• eb printenv
+• eb restore
+38
+
+For this reason, we left the command in the sample script for reference.
+• 01-install-nginx.sh – Installs nginx.
+• 02-setup-platform.sh – Installs wget, tree, and git. Copies hooks and logging
+conﬁgurations to the instance, and creates the following directories:
+• /etc/SampleNodePlatform – Where the container conﬁguration ﬁle is uploaded during
+deployment.
+• /opt/elasticbeanstalk/deploy/appsource/ – Where the 00-unzip.sh script uploads
+application source code during deployment (see the Platform script tools for your Elastic
+Beanstalk environments section for information about this script).
+• /var/app/staging/ – Where application source code is processed during deployment.
+• /var/app/current/ – Where application source code runs after processing.
+• /var/log/nginx/healthd/ – Where the enhanced health agent writes logs.
+• /var/nodejs – Where the Node.js ﬁles are uploaded during deployment.
+Use the EB CLI to create your ﬁrst custom platform with the sample platform deﬁnition archive.
+
+AWS Elastic Beanstalk Developer Guide
+Setting up the EB command line interface (EB CLI) to
+manage Elastic Beanstalk
+The EB CLI is a command line interface which provides interactive commands to create, update,
+and monitor environments in AWS Elastic Beanstalk. The EB CLI open-source project is on Github:
+aws/aws-elastic-beanstalk-cli
+After you install the EB CLI and conﬁgure a project directory, you can create environments with a
+single command:
+$ eb create <my-beanstalk-environment>
+We recommend installing with the setup script, learn how in the section called “Install EB CLI”.
+The AWS CLI provides direct access to low-level Elastic Beanstalk APIs. Although powerful, it is also
+verbose and less preferred over the EB CLI. For example, creating an environment with the AWS CLI
+requires the following series of commands:
+$ aws elasticbeanstalk check-dns-availability \
+    --cname-prefix my-cname
+$ aws elasticbeanstalk create-application-version \
+
+AWS Elastic Beanstalk Developer Guide
+fi
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    --application-name)       APPLICATION_NAME="$2"; shift ;;
+    --environment-name)       ENVIRONMENT_NAME="$2"; shift ;;
+    --region)                 REGION="$2"; shift ;;
+    *)                        echo "Unknown option $1" ; echo -e $USAGE ; exit ;;
+  esac
+  shift
+done
+aws_cli_version="$(aws --version)"
+if [ $? -ne 0 ]; then
+  echo "aws CLI not found. Please install it: https://docs.aws.amazon.com/cli/latest/
+userguide/getting-started-install.html. Exiting."
+  exit 1
+fi
+echo "Using aws CLI version: ${aws_cli_version}"
+account=$(aws sts get-caller-identity --query "Account" --output text)
+echo "Using account ${account}"
+environment_ami_id=$(aws elasticbeanstalk describe-configuration-settings \
+  --application-name "$APPLICATION_NAME" \
+  --environment-name "$ENVIRONMENT_NAME" \
+  --region "$REGION" \
+  --query "ConfigurationSettings[0].OptionSettings[?OptionName=='ImageId'] | [0].Value"
+
+After installing and conﬁguring the EB CLI, you can launch a new environment and deploy your
+code to it with the eb create command. If you already have an environment that you created in the
+Elastic Beanstalk console, you can attach the EB CLI to it by running eb init in a project folder and
+following the prompts (the project folder can be empty).
+Monitoring health with CLI 1329
+
+Question: List and explain some elastic beanstalk CLI commands?
+
+Answer in a concise paragraph: The Elastic Beanstalk CLI provides a variety of commands for managing environments, including listing, creating, updating, and deleting environments, as well as managing applications and configuration settings. Some key commands include:
+
+* `eb create`: Creates a new environment
+* `eb update`: Updates an environment
+* `eb delete`: Deletes an environment
+* `eb attach`: Attaches an environment to a project folder
+* `eb detach`: Detaches an environment from a project folder
+* `eb list`: Lists all environments in the project
+* `eb describe`: Retrieves detailed information about an environment
+* `eb config`: Retrieves or updates configuration settings for an environment
+* `eb appversion`: Retrieves the application version for an environment
+
+These commands can be used to manage environments, applications, and configuration settings, and can be useful for automating tasks and troubleshooting issues.
+End Time: 2025-09-22 23:02:32.328069
