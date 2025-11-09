@@ -2,9 +2,9 @@ from langchain_community.vectorstores import Chroma
 from langchain_community.embeddings import HuggingFaceEmbeddings
 from optimum.onnxruntime import ORTModelForCausalLM
 from transformers import AutoTokenizer, pipeline
-from langchain.chains import RetrievalQA
+from langchain_community.chains import RetrievalQA
 from langchain.prompts import PromptTemplate
-from langchain.llms import _import_huggingface_pipeline
+from langchain_community.llms import _import_huggingface_pipeline
 import torch
 from datetime import datetime
 

@@ -1,8 +1,8 @@
 from langchain_community.vectorstores import Chroma
 from langchain_community.embeddings import HuggingFaceEmbeddings
 import torch
-from langchain.chains import RetrievalQA, ConversationalRetrievalChain
-from langchain.prompts import PromptTemplate
+from langchain_community.chains import RetrievalQA, ConversationalRetrievalChain
+from langchain_core.prompts import PromptTemplate
 from langchain_google_genai import ChatGoogleGenerativeAI
 import chromadb
 
@@ -53,7 +53,7 @@ rag_prompt = PromptTemplate(
 llm = ChatGoogleGenerativeAI(
     model="gemini-2.5-pro",
     temperature=1.0,
-    google_api_key="AIzaSyCa5mGVOROZZWVEOxNU4uDIcs8JuBz1vjw",
+    google_api_key="<api-key",
     max_tokens=None
 )
 

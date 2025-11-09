@@ -12,7 +12,7 @@ from tqdm import tqdm
 class IngestionV2:
 
     def text_extraction(pdf_path):
-        try:
+        try: 
             reader = PdfReader(pdf_path)
             pdf_text = ""
             for i, page in enumerate(reader.pages):
@@ -79,7 +79,7 @@ class IngestionV2:
         return chunk_texts, embeddings, metadata
 
     def save_embeddings(chunk_texts, embeddings, metadata):
-        db = "./e5db"
+        db = "./db"
         collection_name = "aws_docs_collection"
 
         chromaDb = chromadb.PersistentClient(path=db)
@@ -100,17 +100,34 @@ class IngestionV2:
         if os.path.exists(src_folder) is False:
             print(f"Source folder {src_folder} does not exist.")
             return
-        
-        model = SentenceTransformer('intfloat/e5-large-v2', device='cuda' if torch.cuda.is_available() else 'cpu')
-        similarity_threshold = 0.6
+
+        print(f"MPS Available: {'Available. Name: ' + torch.backends.mps.get_name() if torch.backends.mps.is_available() else 'Not Available'}")
+        model = SentenceTransformer('intfloat/e5-large-v2', device='mps' if torch.backends.mps.is_available() else 'cpu')
+        print(f"Model running on device: {model.device}")
+        similarity_threshold = 0.7
 
         chunk_texts, embeddings, metadata = IngestionV2.process_resources(src_folder, model, similarity_threshold)
         IngestionV2.save_embeddings(chunk_texts, embeddings, metadata)
     
 if __name__ == "__main__":
-    try: nltk.data.find('tokenizers/punkt')
-    except LookupError: nltk.download('punkt')
-    nltk.download('punkt_tab')
+    # Download NLTK data before running
+    # import ssl
+    # try:
+    #     _create_unverified_https_context = ssl._create_unverified_context
+    # except AttributeError:
+    #     pass
+    # else:
+    #     ssl._create_default_https_context = _create_unverified_https_context
+    
+    # try: 
+    #     nltk.data.find('tokenizers/punkt')
+    # except LookupError: 
+    #     nltk.download('punkt')
+    
+    # try:
+    #     nltk.data.find('tokenizers/punkt_tab')
+    # except LookupError:
+    #     nltk.download('punkt_tab')
 
     ingestion = IngestionV2()
     ingestion.main()
